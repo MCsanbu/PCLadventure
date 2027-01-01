@@ -1,0 +1,124 @@
+<!-- SanbuCraft · PCL Minecraft Home
+     Built only from the WPF/PCL controls demonstrated by the supplied Custom.xaml template.
+     Calendar is the native WPF Calendar control. DateTime.Now is evaluated when the page is loaded;
+     this XAML-only page does not run a timer, so the displayed clock does not tick continuously. -->
+
+<local:MyCard Title="SANBUCRAFT  |  MINECRAFT HOME" Margin="0,0,0,15" CanSwap="False">
+    <StackPanel Margin="25,28,23,24">
+        <TextBlock Text="欢迎来到你的 Minecraft 世界" FontSize="25" FontWeight="Bold"
+                   Foreground="{DynamicResource ColorBrush1}" Margin="0,0,0,8" />
+        <TextBlock Text="探索、创造、冒险。下一段旅程，从这里开始。" FontSize="14"
+                   TextWrapping="Wrap" Margin="0,0,0,18" />
+        <local:MyHint Theme="Blue" Text="SanbuCraft Launcher Home · PCL 自定义主页" />
+        <TextBlock Text="当前日期与时间" FontWeight="Bold" Margin="0,18,0,5" />
+        <TextBlock FontSize="20" FontWeight="SemiBold"
+                   Text="{Binding Source={x:Static sys:DateTime.Now}, StringFormat={}{0:yyyy年MM月dd日 HH:mm:ss}}" />
+        <TextBlock Text="时间在主页加载时读取；重新加载主页可刷新显示。" FontSize="11"
+                   Foreground="#888888" Margin="0,4,0,0" />
+    </StackPanel>
+</local:MyCard>
+
+<local:MyCard Title="日历" Margin="0,0,0,15" CanSwap="True" IsSwapped="False">
+    <StackPanel Margin="20,25,20,18">
+        <TextBlock Text="可切换月份并选择日期的真实日历控件。" TextWrapping="Wrap" Margin="0,0,0,10" />
+        <Calendar DisplayDate="{x:Static sys:DateTime.Today}"
+                  SelectedDate="{x:Static sys:DateTime.Today}"
+                  IsTodayHighlighted="True"
+                  SelectionMode="SingleDate"
+                  HorizontalAlignment="Center" />
+    </StackPanel>
+</local:MyCard>
+
+<local:MyCard Title="Minecraft 快捷入口" Margin="0,0,0,15" CanSwap="False">
+    <StackPanel Margin="22,25,22,20">
+        <TextBlock Text="官方入口与常用社区" TextWrapping="Wrap" Margin="0,0,0,12" />
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <local:MyButton Grid.Column="0" Margin="0,0,6,8" Height="38"
+                            ColorType="Highlight" Text="Minecraft 官网"
+                            EventType="打开网页" EventData="https://www.minecraft.net/" />
+            <local:MyButton Grid.Column="1" Margin="6,0,0,8" Height="38"
+                            Text="Minecraft Wiki"
+                            EventType="打开网页" EventData="https://zh.minecraft.wiki/" />
+        </Grid>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <local:MyButton Grid.Column="0" Margin="0,0,6,0" Height="38"
+                            Text="官方新闻"
+                            EventType="打开网页" EventData="https://www.minecraft.net/en-us/articles" />
+            <local:MyButton Grid.Column="1" Margin="6,0,0,0" Height="38"
+                            Text="反馈与支持"
+                            EventType="打开网页" EventData="https://help.minecraft.net/" />
+        </Grid>
+    </StackPanel>
+</local:MyCard>
+
+<local:MyCard Title="Minecraft 新闻与动态" Margin="0,0,0,15" CanSwap="True" IsSwapped="False">
+    <StackPanel Margin="20,25,20,18">
+        <TextBlock Text="以下入口指向 Minecraft 官方新闻列表，打开后可查看最新发布内容。" 
+                   TextWrapping="Wrap" Margin="0,0,0,10" />
+        <local:MyListItem Margin="-5,2,-5,6"
+                          Logo="https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/logos/Global-Header_MCCB-Logo_300x51.svg"
+                          Title="Minecraft 官方新闻"
+                          Info="更新公告、游戏活动与开发者消息"
+                          EventType="打开网页"
+                          EventData="https://www.minecraft.net/en-us/articles"
+                          Type="Clickable" />
+        <local:MyListItem Margin="-5,2,-5,6"
+                          Logo="https://www.minecraft.net/favicon.ico"
+                          Title="Minecraft Java 版"
+                          Info="查看 Java 版相关信息与更新"
+                          EventType="打开网页"
+                          EventData="https://www.minecraft.net/en-us/about-minecraft"
+                          Type="Clickable" />
+        <local:MyListItem Margin="-5,2,-5,0"
+                          Logo="https://feedback.minecraft.net/favicon.ico"
+                          Title="Minecraft Feedback"
+                          Info="查看社区反馈与功能建议"
+                          EventType="打开网页"
+                          EventData="https://feedback.minecraft.net/"
+                          Type="Clickable" />
+    </StackPanel>
+</local:MyCard>
+
+<local:MyCard Title="实用工具与社区" Margin="0,0,0,15" CanSwap="True" IsSwapped="True">
+    <StackPanel Margin="20,25,20,18">
+        <local:MyListItem Margin="-5,2,-5,6"
+                          Logo="https://www.curseforge.com/favicon.ico"
+                          Title="CurseForge"
+                          Info="Minecraft 模组与整合包社区"
+                          EventType="打开网页"
+                          EventData="https://www.curseforge.com/minecraft"
+                          Type="Clickable" />
+        <local:MyListItem Margin="-5,2,-5,6"
+                          Logo="https://modrinth.com/favicon.ico"
+                          Title="Modrinth"
+                          Info="发现模组、资源包与数据包"
+                          EventType="打开网页"
+                          EventData="https://modrinth.com/"
+                          Type="Clickable" />
+        <local:MyListItem Margin="-5,2,-5,0"
+                          Logo="https://www.bilibili.com/favicon.ico"
+                          Title="哔哩哔哩 Minecraft"
+                          Info="浏览 Minecraft 视频与创作内容"
+                          EventType="打开网页"
+                          EventData="https://search.bilibili.com/all?keyword=Minecraft"
+                          Type="Clickable" />
+    </StackPanel>
+</local:MyCard>
+
+<local:MyCard Title="关于 SanbuCraft" Margin="0,0,0,15" CanSwap="True" IsSwapped="True">
+    <StackPanel Margin="22,25,22,18">
+        <TextBlock Text="SanbuCraft 是一款面向 PCL 的 Minecraft 自定义主页方案，提供日历、日期时间显示、官方资讯入口与常用社区快捷方式。" 
+                   TextWrapping="Wrap" Margin="0,0,0,10" />
+        <TextBlock Text="主页版本：1.0.0" FontWeight="Bold" />
+        <TextBlock Text="本主页不提供第三方广告，不收集或上传用户数据。" 
+                   Foreground="#888888" FontSize="11" TextWrapping="Wrap" Margin="0,6,0,0" />
+    </StackPanel>
+</local:MyCard>
