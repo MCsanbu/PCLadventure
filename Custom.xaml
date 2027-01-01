@@ -64,7 +64,7 @@
         <TextBlock Text="以下入口指向 Minecraft 官方新闻列表，打开后可查看最新发布内容。" 
                    TextWrapping="Wrap" Margin="0,0,0,10" />
         <local:MyListItem Margin="-5,2,-5,6"
-                          Logo="https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/logos/Global-Header_MCCB-Logo_300x51.svg"
+                          Logo="https://www.minecraft.net/favicon.ico"
                           Title="Minecraft 官方新闻"
                           Info="更新公告、游戏活动与开发者消息"
                           EventType="打开网页"
