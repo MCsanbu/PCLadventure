@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18251d">
+  <meta name="description" content="SanbuCraft — Minecraft 风格的 PCL 自定义主页项目。">
+  <title>SanbuCraft | Minecraft Home</title>
+  <style>
+    :root { color-scheme: dark; --bg:#101812; --panel:#1a2820; --green:#79c66b; --muted:#a8b6aa; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; color:#f2f7f1;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, rgba(16,24,18,.94), rgba(20,39,27,.92)),
+        repeating-linear-gradient(0deg, #1b2b20 0 2px, #17251b 2px 4px);
+    }
+    .wrap { width:min(960px, calc(100% - 36px)); margin:0 auto; padding:72px 0 36px; }
+    .tag { color:var(--green); font-size:12px; letter-spacing:.22em; font-weight:800; }
+    h1 { margin:14px 0 12px; font-size:clamp(38px, 8vw, 68px); line-height:1; letter-spacing:-.04em; }
+    h1 span { color:var(--green); }
+    .lead { max-width:620px; color:var(--muted); font-size:17px; line-height:1.8; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin:28px 0 52px; }
+    a.btn { display:inline-block; padding:12px 18px; border-radius:9px; text-decoration:none; font-weight:700; color:#102015; background:var(--green); }
+    a.btn.secondary { color:#e8f0e8; background:#293a2e; border:1px solid #405545; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+    .card { padding:22px; background:rgba(26,40,32,.88); border:1px solid #304436; border-radius:14px; }
+    .card h2 { margin:0 0 9px; font-size:18px; }
+    .card p { margin:0; color:var(--muted); line-height:1.65; font-size:14px; }
+    .card a { color:var(--green); text-decoration:none; }
+    footer { margin-top:48px; padding-top:18px; border-top:1px solid #304436; color:#849488; font-size:13px; }
+    @media (max-width:560px) { .wrap { padding-top:48px; } .lead { font-size:15px; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="tag">PCL CUSTOM HOME PROJECT</div>
+    <h1>SANBU<span>CRAFT</span></h1>
+    <p class="lead">欢迎来到你的 Minecraft 世界。这里是 SanbuCraft 项目主页，收录 PCL 自定义主页文件与相关说明。简单、清爽，准备好开始冒险了吗？</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/MCsanbu/PCLadventure/blob/main/Custom.xaml">查看 Custom.xaml</a>
+      <a class="btn secondary" href="https://github.com/MCsanbu/PCLadventure">GitHub 仓库</a>
+    </div>
+    <section class="grid" aria-label="项目内容">
+      <article class="card">
+        <h2>方块世界</h2>
+        <p>以 Minecraft 为主题设计的 PCL 启动器自定义主页，让启动器也拥有自己的风格。</p>
+      </article>
+      <article class="card">
+        <h2>自定义主页</h2>
+        <p>核心文件为 <a href="https://github.com/MCsanbu/PCLadventure/blob/main/Custom.xaml">Custom.xaml</a>，可查看源码与后续更新。</p>
+      </article>
+      <article class="card">
+        <h2>项目说明</h2>
+        <p>了解文件用途、版本信息与使用说明：<a href="https://github.com/MCsanbu/PCLadventure/blob/main/README.md">阅读 README</a>。</p>
+      </article>
+    </section>
+    <footer>© 2027 SanbuCraft · Made for Minecraft players</footer>
+  </main>
+</body>
+</html>
